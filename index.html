@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Offer — Just For You 💌</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Inter:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #c0345c;
+    --rose-light: #f7d6e3;
+    --rose-mid: #e07090;
+    --rose-dark: #8b1a3a;
+    --cream: #fff8f9;
+    --petal: #fdf0f4;
+    --text: #2c1018;
+    --muted: #9a6070;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Floating petals bg */
+  .petals-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    width: 10px; height: 14px;
+    background: var(--rose-light);
+    border-radius: 50% 0 50% 0;
+    opacity: 0.5;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Page sections */
+  section {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+
+  /* --- HERO --- */
+  #hero { background: linear-gradient(160deg, #fff0f5 0%, #fce4ed 60%, #ffe8ef 100%); }
+
+  .envelope {
+    width: 90px; height: 65px;
+    background: #fff;
+    border: 2px solid var(--rose-light);
+    border-radius: 4px;
+    position: relative;
+    margin: 0 auto 2rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+    box-shadow: 0 4px 20px rgba(192,52,92,0.12);
+  }
+  .envelope:hover { transform: scale(1.05) rotate(-2deg); }
+  .envelope::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #fce4ed 0%, #fff0f5 50%);
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+    border-radius: 4px 4px 0 0;
+    transition: clip-path 0.6s ease;
+  }
+  .envelope.open::before {
+    clip-path: polygon(0 0, 50% -40%, 100% 0);
+  }
+  .envelope::after {
+    content: '💌';
+    font-size: 22px;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    transition: top 0.5s ease, opacity 0.3s;
+  }
+  .envelope.open::after { top: -40px; opacity: 0; }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose-mid);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 8vw, 3rem);
+    color: var(--rose-dark);
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 320px;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+  .scroll-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; color: var(--rose); font-weight: 500;
+    text-decoration: none;
+    padding: 12px 24px;
+    border: 1.5px solid var(--rose-light);
+    border-radius: 50px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 12px rgba(192,52,92,0.10);
+  }
+  .scroll-cta:hover { background: var(--rose-light); transform: translateY(-2px); }
+  .scroll-cta .arrow { animation: bounce 1.5s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(4px)} }
+
+  /* --- OFFER CARD --- */
+  #offer { background: var(--petal); }
+
+  .offer-label {
+    display: inline-block;
+    background: var(--rose-dark);
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+  }
+  .offer-card {
+    background: #fff;
+    border: 1px solid var(--rose-light);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 8px 40px rgba(192,52,92,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .offer-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: var(--rose-light);
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+  .offer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--rose-dark);
+    margin-bottom: 0.4rem;
+  }
+  .offer-subtitle {
+    font-size: 13px; color: var(--muted); margin-bottom: 1.8rem;
+  }
+  .offer-row {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--rose-light);
+    text-align: left;
+  }
+  .offer-row:last-of-type { border-bottom: none; }
+  .offer-icon {
+    width: 38px; height: 38px; flex-shrink: 0;
+    background: var(--petal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .offer-row-title { font-size: 15px; font-weight: 500; color: var(--rose-dark); margin-bottom: 2px; }
+  .offer-row-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  .offer-total {
+    margin-top: 1.5rem;
+    background: var(--petal);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .offer-total-label { font-size: 13px; color: var(--muted); }
+  .offer-total-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--rose-dark);
+  }
+
+  /* --- LETTER --- */
+  #letter { background: linear-gradient(170deg, #fff0f5 0%, var(--cream) 100%); }
+
+  .letter-paper {
+    background: #fff;
+    border: 1px solid var(--rose-light);
+    border-radius: 4px;
+    padding: 2.5rem 2rem;
+    max-width: 400px;
+    width: 100%;
+    text-align: left;
+    box-shadow: 2px 4px 24px rgba(192,52,92,0.07);
+    position: relative;
+  }
+  .letter-paper::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--rose-light), var(--rose-mid), var(--rose-light));
+    border-radius: 4px 4px 0 0;
+  }
+  .letter-date { font-size: 12px; color: var(--muted); margin-bottom: 1.4rem; letter-spacing: 0.5px; }
+  .letter-body {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+  .letter-body p { margin-bottom: 1rem; }
+  .letter-note {
+    font-size: 13px;
+    color: var(--rose-mid);
+    border-left: 3px solid var(--rose-light);
+    padding-left: 12px;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    border-radius: 0;
+  }
+  .letter-sign {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--rose-dark);
+    text-align: right;
+  }
+
+  /* --- ACCEPT --- */
+  #accept {
+    background: linear-gradient(150deg, #fce4ed 0%, #ffe8ef 100%);
+    gap: 1.5rem;
+  }
+
+  .accept-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--rose-dark);
+    margin-bottom: 0.5rem;
+  }
+  .accept-sub { font-size: 14px; color: var(--muted); margin-bottom: 1.5rem; }
+
+  .accept-btn {
+    display: block; width: 100%; max-width: 320px;
+    padding: 18px;
+    font-size: 17px; font-weight: 500;
+    border: none; border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: 'Playfair Display', serif;
+  }
+  .btn-yes {
+    background: var(--rose);
+    color: #fff;
+    box-shadow: 0 6px 24px rgba(192,52,92,0.30);
+    margin-bottom: 12px;
+  }
+  .btn-yes:hover { background: var(--rose-dark); transform: translateY(-2px); }
+
+  .btn-maybe {
+    background: #fff;
+    color: var(--rose);
+    border: 1.5px solid var(--rose-light);
+  }
+  .btn-maybe:hover { background: var(--rose-light); }
+
+  .reaction-box {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 16px;
+    max-width: 320px;
+    width: 100%;
+    display: none;
+  }
+  .reaction-box.show { display: block; animation: fadeUp 0.5s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  .reaction-yes { background: #fff0f5; border: 1px solid var(--rose-light); }
+  .reaction-maybe { background: #fff8f0; border: 1px solid #ffe0c0; }
+
+  .reaction-emoji { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .reaction-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--rose-dark);
+    line-height: 1.5;
+  }
+
+  /* Floating hearts on accept */
+  .heart-float {
+    position: fixed; pointer-events: none; font-size: 24px; z-index: 99;
+    animation: floatUp 2s ease forwards;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) scale(0.5); opacity: 1; }
+    100% { transform: translateY(-60vh) scale(1.2); opacity: 0; }
+  }
+
+  /* --- NAV DOTS --- */
+  .nav-dots {
+    position: fixed; right: 14px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 10px; z-index: 10;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--rose-light);
+    border: 1.5px solid var(--rose-mid);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .dot.active { background: var(--rose); transform: scale(1.3); }
+
+  /* Responsive */
+  @media (max-width: 380px) {
+    section { padding: 2.5rem 1.2rem; }
+    .offer-card, .letter-paper { padding: 1.5rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="petals-bg" id="petalsBg"></div>
+
+<nav class="nav-dots">
+  <div class="dot active" onclick="goTo('hero')"></div>
+  <div class="dot" onclick="goTo('offer')"></div>
+  <div class="dot" onclick="goTo('letter')"></div>
+  <div class="dot" onclick="goTo('accept')"></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="envelope" id="env" onclick="openEnvelope()"></div>
+  <p class="hero-tag">A limited time offer</p>
+  <h1 class="hero-title">An Official<br><em>Sorry</em> Package</h1>
+  <p class="hero-sub">Exclusively crafted for the most special person in my world. Valid forever.</p>
+  <button class="scroll-cta" onclick="goTo('offer')">
+    See what's inside <span class="arrow">↓</span>
+  </button>
+</section>
+
+<!-- OFFER -->
+<section id="offer">
+  <span class="offer-label">✦ Exclusive Offer ✦</span>
+  <div class="offer-card">
+    <h2 class="offer-title">The Sorry Package</h2>
+    <p class="offer-subtitle">Premium bundle — crafted with love, delivered with all my heart</p>
+
+    <div class="offer-row">
+      <div class="offer-icon">🙏</div>
+      <div>
+        <div class="offer-row-title">One genuine sorry</div>
+        <div class="offer-row-desc">Honest, heartfelt, and 100% free of ego. Delivered with the softest eyes you've ever seen.</div>
+      </div>
+    </div>
+
+    <div class="offer-row">
+      <div class="offer-icon">🫶</div>
+      <div>
+        <div class="offer-row-title">Unlimited love — forever</div>
+        <div class="offer-row-desc">No expiry date. No terms and conditions. Just love, every single day, in every small thing I do.</div>
+      </div>
+    </div>
+
+    <div class="offer-row">
+      <div class="offer-icon">🌙</div>
+      <div>
+        <div class="offer-row-title">24/7 care & attention</div>
+        <div class="offer-row-desc">Your bad days become my mission. Your smiles become my reward. Always here, always yours.</div>
+      </div>
+    </div>
+
+    <div class="offer-row">
+      <div class="offer-icon">🤝</div>
+      <div>
+        <div class="offer-row-title">A promise to be better</div>
+        <div class="offer-row-desc">Not just words — real effort, every day, to be the person you deserve beside you.</div>
+      </div>
+    </div>
+
+    <div class="offer-total">
+      <span class="offer-total-label">What you pay in return:</span>
+      <span class="offer-total-value">Just forgiveness 🌸</span>
+    </div>
+  </div>
+
+  <button class="scroll-cta" style="margin-top:1.8rem;" onclick="goTo('letter')">
+    Read the letter <span class="arrow">↓</span>
+  </button>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+  <div class="letter-paper">
+    <p class="letter-date">April 2026 &nbsp;·&nbsp; Written from the heart</p>
+    <div class="letter-body">
+      <p>My love,</p>
+      <p>I know that sometimes I fall short of being the person you need. And for that — truly — I am sorry.</p>
+      <p>I was not rude at that time, but I understand that what matters is how you felt, and your feelings are always valid to me.</p>
+      <p>What I know for certain is this: you are the most important thing in my life. Every moment with you is something I never want to waste on distance or hurt.</p>
+    </div>
+    <div class="letter-note">
+      "I choose you — on the good days, the quiet days, and especially on the hard ones."
+    </div>
+    <p class="letter-sign">Forever yours 🌹</p>
+  </div>
+
+  <button class="scroll-cta" style="margin-top:1.8rem;" onclick="goTo('accept')">
+    Accept the offer? <span class="arrow">↓</span>
+  </button>
+</section>
+
+<!-- ACCEPT -->
+<section id="accept">
+  <h2 class="accept-title">Your Decision</h2>
+  <p class="accept-sub">Do you accept this sorry package?</p>
+
+  <button class="accept-btn btn-yes" onclick="react('yes')">
+    💖 Yes, I forgive you
+  </button>
+  <button class="accept-btn btn-maybe" onclick="react('maybe')">
+    🤔 Let me think about it…
+  </button>
+
+  <div class="reaction-box reaction-yes" id="reactionYes">
+    <div class="reaction-emoji">🥹</div>
+    <p class="reaction-text">You have no idea how happy that makes me. I love you so much. Now come here and let me hold you. 💕</p>
+  </div>
+  <div class="reaction-box reaction-maybe" id="reactionMaybe">
+    <div class="reaction-emoji">🐾</div>
+    <p class="reaction-text">That's okay. I'll wait right here — patiently — with extra love, some snacks, and a very big hug ready for you. 🧸</p>
+  </div>
+</section>
+
+<script>
+  function goTo(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function openEnvelope() {
+    document.getElementById('env').classList.toggle('open');
+  }
+
+  function react(type) {
+    document.getElementById('reactionYes').classList.remove('show');
+    document.getElementById('reactionMaybe').classList.remove('show');
+    if (type === 'yes') {
+      document.getElementById('reactionYes').classList.add('show');
+      spawnHearts();
+    } else {
+      document.getElementById('reactionMaybe').classList.add('show');
+    }
+  }
+
+  function spawnHearts() {
+    const emojis = ['💕','💖','🌸','💗','🌹','💝'];
+    for (let i = 0; i < 14; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.className = 'heart-float';
+        h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        h.style.left = Math.random() * 90 + 'vw';
+        h.style.top = '80vh';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 2200);
+      }, i * 120);
+    }
+  }
+
+  // Petals
+  const pb = document.getElementById('petalsBg');
+  const hues = ['#fce4ed','#f7d6e3','#ffe8ef','#ffd6e7','#ffc8de'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = `
+      left:${Math.random()*100}vw;
+      top:${Math.random()*-20}px;
+      width:${6+Math.random()*8}px;
+      height:${8+Math.random()*10}px;
+      background:${hues[Math.floor(Math.random()*hues.length)]};
+      animation-duration:${6+Math.random()*10}s;
+      animation-delay:${Math.random()*8}s;
+      opacity:${0.3+Math.random()*0.4};
+      border-radius:${Math.random()>0.5?'50% 0 50% 0':'0 50% 0 50%'};
+    `;
+    pb.appendChild(p);
+  }
+
+  // Nav dots active state
+  const sections = ['hero','offer','letter','accept'];
+  const dots = document.querySelectorAll('.dot');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = sections.indexOf(e.target.id);
+        dots.forEach((d,i) => d.classList.toggle('active', i === idx));
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(id => observer.observe(document.getElementById(id)));
+</script>
+</body>
+</html>
